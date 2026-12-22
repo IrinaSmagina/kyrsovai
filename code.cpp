@@ -1,3 +1,18 @@
+/****************************************************************
+*                     КАФЕДРА № 304 1 КУРС                      *
+*---------------------------------------------------------------*
+* Project Type  : Win32 Console Application                     *
+* Project Name  : Project                                       *
+* File Name     : code.cpp                                      *
+* Language      : C/C++                                         *
+* Programmer(s) : Васюхина А. О. Прокофьева А. В., Смагина И.А. *
+* Modifyed By   :                                               *
+* Lit source    :                                               *
+* Created       : 20/12/26                                      *
+* Last Revision : 22/12/26                                      *
+* Comment(s)    : исследование влияния частоты измерений на     *
+*                 работу автономного датчика                    *                            
+****************************************************************/
 #include <iostream>
 #include <iomanip> // манипуляторы форматирования вывода (setw, setprecision, fixed)
 #include <clocale> // для русского языка в консоли (setlocale)
