@@ -5,7 +5,7 @@
 #include <string>
 using namespace std;
 
-// Р“РµРЅРµСЂР°С‚РѕСЂ СЃР»СѓС‡Р°Р№РЅС‹С… С‡РёСЃРµР» вЂ” РѕРґРёРЅ РЅР° РІСЃСЋ РїСЂРѕРіСЂР°РјРјСѓ
+// Генератор случайных чисел — один на всю программу
 mt19937 rng(12345);
 uniform_real_distribution<double> urd(0.0, 1.0);
 
@@ -22,7 +22,7 @@ void print_table();
 
 int main()
 {
-    setlocale(LC_ALL, "RUSSIAN"); // РїРѕРґРєР»СЋС‡РµРЅРёРµ СЂСѓСЃСЃРєРѕРіРѕ СЏР·С‹РєР°
+    setlocale(LC_ALL, "RUSSIAN"); // подключение русского языка
     int intervals[3] = { 1, 3, 10 };
     double loses[3] = { 0.05, 0.15, 0.30 };
     int N = 0;
@@ -31,9 +31,9 @@ int main()
     double table[9][5];
     
     print_table();
-    cout << "| " << left  << setw(6) << "N" << " |" << setw(4) << "P РїРѕС‚РµСЂРё" 
-        << " | " << right << setw(14) << "РЎСЂ.РІСЂРµРјСЏ"
-        << " | " << setw(16) << "РЎСЂ.РґРѕСЃС‚Р°РІР»РµРЅРѕ" << " | " << setw(16) << "РЎСѓС‚РєРё 100% |" << endl;
+    cout << "| " << left  << setw(6) << "N" << " |" << setw(4) << "P потери" 
+        << " | " << right << setw(14) << "Ср.время"
+        << " | " << setw(16) << "Ср.доставлено" << " | " << setw(16) << "Сутки 100% |" << endl;
     int row = 0;
     for(int i = 0; i < 3; i++)
     {
@@ -54,7 +54,7 @@ int main()
         }
     }
     print_table();
-    // РџРѕРёСЃРє Р»СѓС‡С€РµРіРѕ РІР°СЂРёР°РЅС‚Р°
+    // Поиск лучшего варианта
     double best = -1.0;
     int bestIdx = -1;
 
@@ -69,12 +69,12 @@ int main()
 
     if (bestIdx >= 0) 
     {
-        cout << "\nР›СѓС‡С€РёР№ РёРЅС‚РµСЂРІР°Р»: РѕС‚РїСЂР°РІРєР° РєР°Р¶РґС‹Рµ " << table[bestIdx][0] << " РјРёРЅ (РїРѕС‚РµСЂРё " << table[bestIdx][1] 
-            << "%): РІСЂРµРјСЏ " << table[bestIdx][2] << " РјРёРЅ, РґРѕСЃС‚Р°РІР»РµРЅРѕ " << table[bestIdx][3]<< " РёР·РјРµСЂРµРЅРёР№.\n";
+        cout << "\nЛучший интервал: отправка каждые " << table[bestIdx][0] << " мин (потери " << table[bestIdx][1] 
+            << "%): время " << table[bestIdx][2] << " мин, доставлено " << table[bestIdx][3]<< " измерений.\n";
     } 
     else 
     {
-        cout << "\nРџРѕРґС…РѕРґСЏС‰РёС… РёРЅС‚РµСЂРІР°Р»РѕРІ РЅРµ РЅР°Р№РґРµРЅРѕ.\n";
+        cout << "\nПодходящих интервалов не найдено.\n";
     }
 
     check_first_10_minutes(1);
@@ -138,7 +138,7 @@ void check_first_10_minutes(int N)
 {
     int zarad = DAY_ZARAD;
     int need_zarad;
-    cout << "\nРџСЂРѕРІРµСЂРєР° СЂР°СЃС…РѕРґР° Р·Р° РїРµСЂРІС‹Рµ 10 РјРёРЅСѓС‚, N = " << N << endl;
+    cout << "\nПроверка расхода за первые 10 минут, N = " << N << endl;
     for(int i = 0; i < 10; i++)
     {
         need_zarad = RASXOD_V_MINUT;
@@ -147,18 +147,18 @@ void check_first_10_minutes(int N)
             need_zarad += RASXOD_PERED;
         }
         zarad -= need_zarad;
-        cout << "РјРёРЅСѓС‚Р° " << setw(2) << i;
+        cout << "минута " << setw(2) << i;
         if (i % N == 0) 
         {
-            cout << " (РїРµСЂРµРґР°С‡Р°)";
+            cout << " (передача)";
         } 
         else 
         {
             cout << "             ";
         }
-        cout << ": СЂР°СЃС…РѕРґ " << need_zarad << " РѕСЃС‚Р°С‚РѕРє Р·Р°СЂСЏРґР° " << zarad << endl;
+        cout << ": расход " << need_zarad << " остаток заряда " << zarad << endl;
     }
-    cout << "РС‚РѕРі: Р·Р° РїРµСЂРІС‹Рµ 10 РјРёРЅСѓС‚ РёР·СЂР°СЃС…РѕРґРѕРІР°РЅРѕ " << DAY_ZARAD - zarad << " РµРґ. Р·Р°СЂСЏРґР°\n";
+    cout << "Итог: за первые 10 минут израсходовано " << DAY_ZARAD - zarad << " ед. заряда\n";
 }
 void print_table()
 {
