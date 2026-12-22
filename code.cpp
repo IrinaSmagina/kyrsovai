@@ -1,17 +1,17 @@
 /****************************************************************
-*                     КАФЕДРА № 304 1 КУРС                      *
+*                     КАФЕДРА № 304 1 КУРС                      *
 *---------------------------------------------------------------*
-* Project Type  : Win32 Console Application                     *
-* Project Name  : Project                                       *
-* File Name     : code.cpp                                      *
-* Language      : C/C++                                         *
+* Project Type  : Win32 Console Application                     *
+* Project Name  : Project                                       *
+* File Name     : code.cpp                                      *
+* Language      : C/C++                                         *
 * Programmer(s) : Васюхина А. О. Прокофьева А. В., Смагина И.А. *
-* Modifyed By   :                                               *
-* Lit source    :                                               *
-* Created       : 20/12/26                                      *
-* Last Revision : 22/12/26                                      *
-* Comment(s)    : исследование влияния частоты измерений на     *
-*                 работу автономного датчика                    *                            
+* Modifyed By   :                                               *
+* Lit source    :                                               *
+* Created       : 20/12/26                                      *
+* Last Revision : 22/12/26                                      *
+* Comment(s)    : исследование влияния частоты измерений на     *
+*                 работу автономного датчика                    *                            
 ****************************************************************/
 #include <iostream>
 #include <iomanip> // манипуляторы форматирования вывода (setw, setprecision, fixed)
@@ -30,7 +30,7 @@ const int RASXOD_V_MINUT = 2; // расход заряда за 1 минуту
 const int RASXOD_PERED = 4; // расход заряда за попытку передачи данных
 const int DAYS = 1000; // общее количество моделируемых суток
 
-void simulate_day(int N, double p, int * time, int * coob); // прототип функции симуляции работы датчика в течение 1 суток
+void simulate_day(int N, double p, int * finish_time, int * finish_coob);// прототип функции симуляции работы датчика в течение 1 суток
 void simulate_interval(int N, double p, double * mid_time, double * mid_coob, double * full_work); // прототип функции усреднения результатов
 void check_first_10_minutes(int N); // прототип функции расчета расхода батареи за первые 10 минут без потерь сообщений
 void print_table(); // прототип функции печати разделительной линии в таблице
@@ -38,17 +38,17 @@ void print_table(); // прототип функции печати разделительной линии в таблице
 int main()
 {
     setlocale(LC_ALL, "RUSSIAN"); // подключение русского языка
-    
+
     int intervals[3] = { 1, 3, 10 }; // массив интервалов отправки данных
     double loses[3] = { 0.05, 0.15, 0.30 }; // массив вероятностей потери данных
     int N = 0; // текущий инторвал отправки
     double p; // текущая вероятность потери
     double mid_t, mid_c, finish_chet_days; // среднее отработанное время за сутки, среднее число доставленных измерений, процент отработанных суток полностью
     double table[9][5]; // таблица 9 строк 5 столбцов
-    
+
     print_table(); // верхняя разделительная линия таблицы
     // заполнение данными шапку таблицы
-    cout << "| " << left  << setw(6) << "N" << " |" << setw(4) << "P потери" 
+    cout << "| " << left << setw(6) << "N" << " |" << setw(4) << "P потери" 
         << " | " << right << setw(14) << "Ср.время"
         << " | " << setw(16) << "Ср.доставлено" << " | " << setw(16) << "Сутки 100% |" << endl;
     int row = 0; // индекс текущей строки таблицы
@@ -139,7 +139,7 @@ void simulate_interval(int N, double p, double * mid_time, double * mid_coob, do
 {
     long long sum_time = 0, sum_cood = 0; // суммарное время работы, суммарное число доставленных сообщений
     int work = 0; // счетчик полностью отработанных суток
-    int t, co;  //  отработанные минуты за сутки, сообщения доставленные за сутки
+    int t, co; //  отработанные минуты за сутки, сообщения доставленные за сутки
     for (int i = 0; i < DAYS; i++)
     {
         simulate_day(N, p, &t, &co); // симуляция одних суток
@@ -147,7 +147,7 @@ void simulate_interval(int N, double p, double * mid_time, double * mid_coob, do
         sum_cood += co; // накопление доставленных сообщений
         if (t == MINUT_V_DAY) // сутки отработаны полностью
         {
-            work ++;
+             work ++;
         }
     }
     *mid_time = static_cast<double>(sum_time) / DAYS; // среднее время работы за сутки
@@ -158,7 +158,7 @@ void simulate_interval(int N, double p, double * mid_time, double * mid_coob, do
 // расчет расхода за первые 10 минут работы батареи без потерь сообщений
 void check_first_10_minutes(int N) 
 {
-    int zarad = DAY_ZARAD; //  остаток заряда
+    int zarad = DAY_ZARAD; //  остаток заряда
     int need_zarad; // расход заряда батареи
     cout << "\nПроверка расхода за первые 10 минут, N = " << N << endl;
     for(int i = 0; i < 10; i++)
@@ -176,7 +176,7 @@ void check_first_10_minutes(int N)
         } 
         else 
         {
-            cout << "             ";
+            cout << "            ";
         }
         cout << ": расход " << need_zarad << " остаток заряда " << zarad << endl;
     }
